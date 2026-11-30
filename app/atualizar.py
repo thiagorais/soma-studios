@@ -102,6 +102,6 @@ def aplicar(progresso=lambda txt, f: None):
             if m.get("pacotes_extra"):
                 subprocess.run([uv, "pip", "install", "-q", "--no-deps", "--python", py] + m["pacotes_extra"],
                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    (BASE / "app" / "VERSAO").write_text(m["versao"])
+    (BASE / "app" / "VERSAO").write_text(m["versao"] + "\n")
     progresso("Pronto", 1.0)
     return {"versao": m["versao"], "arquivos": [r for r, _ in mudou]}
