@@ -148,9 +148,32 @@ def trabalhador():
             salvar_meta(mid, status="pronto", etapa="Pronto", progresso=1.0, analise=res,
                         stems=info["mixer"], exportar=info["exportar"], nomes=info["nomes"],
                         segundos=round(time.time() - inicio))
+            notificar("Faixas separadas", f'{m["titulo"]} está pronta para tocar.')
         except Exception as e:
             traceback.print_exc()
             salvar_meta(mid, status="erro", erro=str(e), etapa_erro="separar")
+            notificar("Falha ao separar", m.get("titulo", ""))
+
+
+def notificar(titulo, texto):
+    """Aviso do sistema (canto da tela), para quando o app está minimizado."""
+    import subprocess
+    t = texto.replace('"', "'")[:180]
+    ti = titulo.replace('"', "'")[:80]
+    try:
+        if sys.platform == "darwin":
+            subprocess.Popen(["osascript", "-e", f'display notification "{t}" with title "SOMA Studios" subtitle "{ti}"'])
+        elif sys.platform.startswith("win"):
+            ps = ("[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] > $null;"
+                  "$x = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02);"
+                  f"$x.GetElementsByTagName('text')[0].AppendChild($x.CreateTextNode('{ti.replace(chr(39), '')}')) > $null;"
+                  f"$x.GetElementsByTagName('text')[1].AppendChild($x.CreateTextNode('{t.replace(chr(39), '')}')) > $null;"
+                  "$app = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe';"
+                  "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($app).Show([Windows.UI.Notifications.ToastNotification]::new($x))")
+            subprocess.Popen(["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", ps],
+                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except Exception as e:
+        print("notificação:", e)
 
 
 def _preparar_original(mid):
@@ -212,6 +235,17 @@ def _resolver(mid):
         return
     try:
         r = baixar.procurar(m["origem"]["texto"])
+        if r["tipo"] == "playlist":
+            if not r["urls"]:
+                raise ValueError("Essa playlist está vazia ou é privada.")
+            # o item atual vira a 1ª música; as outras entram na fila como itens novos
+            for u in r["urls"][1:]:
+                novo = _criar_item(u, m.get("qualidade"), m.get("auto_separar"), m.get("escolha"))
+                salvar_meta(novo, playlist=r["titulo"])
+                threading.Thread(target=_resolver_em_fila, args=(novo,), daemon=True).start()
+            salvar_meta(mid, origem={"tipo": baixar.plataforma(r["urls"][0]), "texto": r["urls"][0]}, playlist=r["titulo"])
+            m = ler_meta(mid)
+            r = baixar.procurar(r["urls"][0])
         res = r["resultados"]
         if not res:
             raise ValueError("Não encontrei essa música no YouTube.")
@@ -314,6 +348,27 @@ def trabalhador_dl():
                 salvar_meta(mid, status="erro", erro=_erro_amigavel(e))
 
 
+def _criar_item(texto, qualidade="maxima", auto=False, escolha=None):
+    mid = uuid.uuid4().hex[:10]
+    (BIB / mid).mkdir()
+    tipo = baixar.plataforma(texto)
+    meta_path(mid).write_text(json.dumps({
+        "id": mid, "titulo": texto if tipo == "busca" else "Lendo o link…", "arquivo": None, "criado": time.time(),
+        "qualidade": "rapida" if qualidade == "rapida" else "maxima",
+        "auto_separar": bool(auto), "escolha": escolha,
+        "origem": {"tipo": tipo, "texto": texto}, "fonte": FONTES.get(tipo, "Link"),
+        "status": "resolvendo", "etapa": "Procurando a música", "progresso": 0}, ensure_ascii=False), encoding="utf-8")
+    return mid
+
+
+_resolver_lock = threading.Lock()
+
+
+def _resolver_em_fila(mid):
+    with _resolver_lock:  # um de cada vez: playlists grandes não sobrecarregam o YouTube
+        _resolver(mid)
+
+
 @app.post("/api/importar")
 def importar(dados: dict):
     texto = str(dados.get("texto", "")).strip()
@@ -323,16 +378,8 @@ def importar(dados: dict):
     if livre < 1.2e9:
         raise HTTPException(507, f"Só restam {livre / 1e9:.1f} GB livres no disco da biblioteca. "
                                  "Libere espaço ou mude a pasta da biblioteca em Preferências.")
-    mid = uuid.uuid4().hex[:10]
-    (BIB / mid).mkdir()
-    tipo = baixar.plataforma(texto)
-    meta_path(mid).write_text(json.dumps({
-        "id": mid, "titulo": texto if tipo == "busca" else "Lendo o link…", "arquivo": None, "criado": time.time(),
-        "qualidade": "rapida" if dados.get("qualidade") == "rapida" else "maxima",
-        "auto_separar": bool(dados.get("auto_separar")), "escolha": dados.get("escolha"),
-        "origem": {"tipo": tipo, "texto": texto}, "fonte": FONTES.get(tipo, "Link"),
-        "status": "resolvendo", "etapa": "Procurando a música", "progresso": 0}, ensure_ascii=False), encoding="utf-8")
-    threading.Thread(target=_resolver, args=(mid,), daemon=True).start()
+    mid = _criar_item(texto, dados.get("qualidade"), dados.get("auto_separar"), dados.get("escolha"))
+    threading.Thread(target=_resolver_em_fila, args=(mid,), daemon=True).start()
     return ler_meta(mid)
 
 
@@ -369,7 +416,7 @@ def tentar_de_novo(mid: str):
         fila_dl.put(mid)
     elif m.get("origem") and not m.get("url_audio"):
         salvar_meta(mid, status="resolvendo", erro=None)
-        threading.Thread(target=_resolver, args=(mid,), daemon=True).start()
+        threading.Thread(target=_resolver_em_fila, args=(mid,), daemon=True).start()
     else:
         salvar_meta(mid, status="fila", erro=None, progresso=0)
         fila.put(mid)
@@ -405,7 +452,7 @@ def iniciar():
             salvar_meta(d.name, status="aguardando", progresso=0)
             fila_dl.put(d.name)
         elif m and m.get("status") == "resolvendo":
-            threading.Thread(target=_resolver, args=(d.name,), daemon=True).start()
+            threading.Thread(target=_resolver_em_fila, args=(d.name,), daemon=True).start()
     threading.Thread(target=trabalhador, daemon=True).start()
     threading.Thread(target=trabalhador_dl, daemon=True).start()
 
@@ -554,6 +601,13 @@ async def salvar_mix(mid: str, arquivo: UploadFile = File(...), semis: int = For
         raise HTTPException(507, f"Não consegui gravar em {PASTA_SAIDA}: {e}")
     _mostrar(alvo)
     return {"arquivo": str(alvo)}
+
+
+@app.post("/api/abrir-registros")
+def abrir_registros():
+    alvo = BASE / "estudio.log"
+    _mostrar(alvo if alvo.exists() else BASE / "app")
+    return {"pasta": str(BASE)}
 
 
 # ---------------- reanálise ----------------

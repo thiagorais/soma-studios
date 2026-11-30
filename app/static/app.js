@@ -76,18 +76,33 @@ function rotear() {
   bus.connect(precisa ? st : master);
 }
 
-const posicao = () => (!tocando ? inicioPos : Math.min(duracao, inicioPos + (ctx.currentTime - inicioCtx) * tempo));
+const posicao = () => (!tocando ? inicioPos : Math.min(duracao, inicioPos + Math.max(0, ctx.currentTime - inicioCtx) * tempo));
 
 function pararFontes() {
   fontes.forEach((f) => { try { f.stop(); } catch {} f.disconnect(); });
   fontes = [];
 }
 
-function tocar() {
+let contagem = localStorage.getItem('contagem') === '1';
+function clique(quando, forte, vol = 1) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.frequency.value = forte ? 1760 : 1320;
+  g.gain.setValueAtTime((forte ? 0.5 : 0.3) * vol, quando);
+  g.gain.exponentialRampToValueAtTime(0.001, quando + 0.05);
+  o.connect(g).connect(ctx.destination);
+  o.start(quando); o.stop(quando + 0.06);
+}
+function tocar(contar = false) {
   if (!duracao || !Object.keys(buffers).length) return;
   if (inicioPos >= duracao - 0.05) inicioPos = 0;
   pararFontes();
-  const quando = ctx.currentTime + 0.03;
+  let quando = ctx.currentTime + 0.03;
+  if (contar && atual?.analise?.bpm) {
+    // contagem de 1 compasso (4 tempos) no andamento atual antes de entrar a música
+    const batida = 60 / (atual.analise.bpm * tempo);
+    for (let i = 0; i < 4; i++) clique(quando + i * batida, i === 0, 1.2);
+    quando += 4 * batida;
+  }
   for (const id of stems) {
     const b = buffers[id];
     if (!b) continue;
@@ -557,6 +572,7 @@ $('#config-fechar').onclick = () => ($('#config').hidden = true);
 $('#config').onclick = (e) => { if (e.target.id === 'config') $('#config').hidden = true; };
 $('#cfg-bib-trocar').onclick = () => mudarConfig('biblioteca');
 $('#cfg-saida-trocar').onclick = () => mudarConfig('saida');
+$('#cfg-registros').onclick = () => fetch('/api/abrir-registros', { method: 'POST' });
 $('#cfg-reanalisar').onclick = async () => {
   const r = await (await fetch('/api/reanalisar-todas', { method: 'POST' })).json();
   avisar(`Analisando ${r.total} música${r.total === 1 ? '' : 's'} de novo, em segundo plano`, 4000);
@@ -784,10 +800,11 @@ function atualizarInfoSeparar() {
 }
 function abrirSeparar(m) {
   sepAlvo = m;
-  $('#sep-tit').textContent = m ? 'Separar faixas' : 'Faixas padrão';
-  $('#sep-musica').textContent = m ? m.titulo : 'Usadas quando "Separar automaticamente" estiver ligado.';
+  const lote = Array.isArray(m);
+  $('#sep-tit').textContent = lote ? `Separar ${m.length} músicas` : m ? 'Separar faixas' : 'Faixas padrão';
+  $('#sep-musica').textContent = lote ? 'As mesmas faixas para todas as músicas baixadas.' : m ? m.titulo : 'Usadas quando "Separar automaticamente" estiver ligado.';
   $('#sep-ok').textContent = m ? 'Separar' : 'Salvar';
-  marcarEscolha(m?.escolha && m.status === 'pronto' ? m.escolha : escolhaPadrao);
+  marcarEscolha(!lote && m?.escolha && m.status === 'pronto' ? m.escolha : escolhaPadrao);
   $('#sep-modal').hidden = false;
 }
 function fecharSeparar() { $('#sep-modal').hidden = true; }
@@ -802,6 +819,12 @@ $('#sep-ok').onclick = async () => {
   localStorage.setItem('escolha', JSON.stringify(e));
   marcarPadrao();
   if (!sepAlvo) return fecharSeparar();
+  if (Array.isArray(sepAlvo)) {
+    for (const x of sepAlvo) await fetch(`/api/musicas/${x.id}/separar`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ escolha: e, qualidade }) });
+    fecharSeparar();
+    avisar(`${sepAlvo.length} músicas na fila para separar`, 3000);
+    return atualizarLista();
+  }
   const r = await fetch(`/api/musicas/${sepAlvo.id}/separar`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ escolha: e, qualidade }) });
   const d = await r.json();
   if (!r.ok) return avisar(d.detail || 'Não consegui começar a separação', 4000);
@@ -818,6 +841,7 @@ function marcarPadrao() {
 $('#auto-separar').onchange = (e) => { autoSeparar = e.target.checked; localStorage.setItem('autoSeparar', autoSeparar ? '1' : '0'); marcarPadrao(); };
 $('#padrao-editar').onclick = () => abrirSeparar(null);
 $('#btn-separar').onclick = () => { if (atual) abrirSeparar(atual); };
+$('#separar-todas').onclick = () => abrirSeparar(musicas.filter((m) => m.status === 'baixado'));
 
 // ---------------- atualização do app ----------------
 let infoAtt = null;
@@ -891,6 +915,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 
 function fonteRotulo(m) {
   if (!m.origem) return 'Arquivo do computador';
+  if (m.playlist) return `${m.fonte || 'Link'} · playlist ${m.playlist}`;
   if (m.fonte === 'Spotify') return 'Spotify → YouTube';
   if (m.origem.tipo === 'busca') return 'Busca no YouTube';
   return m.fonte || 'Link';
@@ -1000,13 +1025,17 @@ function renderDetalhe() {
 
 let pausado = false;
 function renderBarra() {
-  const ativos = musicas.filter((m) => !['pronto', 'erro'].includes(m.status));
+  const ativos = musicas.filter((m) => !['pronto', 'erro', 'baixado'].includes(m.status));
+  const baixadas = musicas.filter((m) => m.status === 'baixado');
   const prontos = musicas.filter((m) => naFila(m) && m.status === 'pronto').length;
   const falhas = musicas.filter((m) => m.status === 'erro').length;
   $('#barra-txt').textContent = pausado ? 'Fila pausada.' : ativos.length ? 'Trabalhando na sua fila.' : prontos ? 'Fila concluída.' : 'Nenhuma música na fila.';
-  $('#barra-sub').textContent = [prontos && `${prontos} ${prontos === 1 ? 'concluída' : 'concluídas'}`, ativos.length && `${ativos.length} ${ativos.length === 1 ? 'pendente' : 'pendentes'}`, falhas && `${falhas} com falha`].filter(Boolean).join(' · ');
+  $('#barra-sub').textContent = [prontos && `${prontos} ${prontos === 1 ? 'concluída' : 'concluídas'}`, baixadas.length && `${baixadas.length} ${baixadas.length === 1 ? 'baixada esperando separação' : 'baixadas esperando separação'}`, ativos.length && `${ativos.length} ${ativos.length === 1 ? 'pendente' : 'pendentes'}`, falhas && `${falhas} com falha`].filter(Boolean).join(' · ');
   $('#btn-retomar').disabled = !pausado;
   $('#btn-pausar').disabled = pausado || !ativos.length;
+  const bt = $('#separar-todas');
+  bt.hidden = baixadas.length < 2;
+  bt.textContent = `Separar todas (${baixadas.length})`;
   const c = $('#cont-fila');
   c.hidden = !ativos.length;
   c.textContent = ativos.length;
@@ -1104,8 +1133,16 @@ function renderBiblioteca() {
     if (temBpm && !bpmNaFaixa(m.bpm, filtros.min, filtros.max, filtros.dobro)) return false;
     return true;
   });
-  // ordena: mesmo tom primeiro, depois BPM mais perto do centro da faixa
-  if (alvoR != null || temBpm) {
+  const ordem = $('#ordem').value;
+  const cmp = {
+    recentes: (x, y) => y.criado - x.criado,
+    nome: (x, y) => x.titulo.localeCompare(y.titulo, 'pt-BR'),
+    bpm: (x, y) => (x.bpm || 999) - (y.bpm || 999),
+    tom: (x, y) => (x.tom_raiz == null ? 99 : parseInt(camelot(x.tom_raiz, x.tom_modo))) - (y.tom_raiz == null ? 99 : parseInt(camelot(y.tom_raiz, y.tom_modo))) || (x.tom_modo || '').localeCompare(y.tom_modo || ''),
+  }[ordem];
+  if (cmp) lista.sort(cmp);
+  // com filtro e ordem "Recentes": mesmo tom primeiro, depois BPM mais perto do centro da faixa
+  if ((alvoR != null || temBpm) && ordem === 'recentes') {
     const centro = temBpm ? ((filtros.min ?? filtros.max) + (filtros.max ?? filtros.min)) / 2 : 0;
     lista.sort((a, b) => {
       const ta = a.tom_raiz === alvoR && a.tom_modo === alvoM ? 0 : 1, tb = b.tom_raiz === alvoR && b.tom_modo === alvoM ? 0 : 1;
@@ -1307,6 +1344,8 @@ inp.onchange = () => { if (inp.files.length) enviar([...inp.files]); inp.value =
 ['dragleave', 'drop'].forEach((ev) => document.addEventListener(ev, (e) => { e.preventDefault(); zona.classList.remove('sobre'); }));
 document.addEventListener('drop', (e) => { const fs = [...e.dataTransfer.files]; if (fs.length) enviar(fs); });
 $('#busca').oninput = renderBiblioteca;
+$('#ordem').value = localStorage.getItem('ordem') || 'recentes';
+$('#ordem').onchange = (e) => { localStorage.setItem('ordem', e.target.value); renderBiblioteca(); };
 function alternarPalco() {
   const on = document.body.classList.toggle('palco-on');
   $('#ampliar').setAttribute('aria-pressed', on);
@@ -1317,7 +1356,7 @@ function alternarPalco() {
 $('#sair-palco').onclick = alternarPalco;
 $('#ampliar').onclick = alternarPalco;
 
-$('#btn-play').onclick = async () => { await garantirCtx(); if (ctx.state === 'suspended') await ctx.resume(); tocando ? pausar() : tocar(); };
+$('#btn-play').onclick = async () => { await garantirCtx(); if (ctx.state === 'suspended') await ctx.resume(); tocando ? pausar() : tocar(contagem); };
 $('#btn-inicio').onclick = () => irPara(loop.on && loop.a != null ? loop.a : 0);
 $('#tom-menos').onclick = () => setSemis(semis - 1);
 $('#tom-mais').onclick = () => setSemis(semis + 1);
@@ -1325,6 +1364,9 @@ $('#vel').oninput = (e) => setTempo(+e.target.value / 100);
 $('#vel').ondblclick = () => setTempo(1);
 $('#master').oninput = (e) => master && master.gain.setTargetAtTime(+e.target.value, ctx.currentTime, 0.02);
 $('#btn-reset').onclick = () => { setTempo(1); setSemis(0); };
+function marcarContagem() { $('#contagem').setAttribute('aria-pressed', contagem); }
+$('#contagem').onclick = () => { contagem = !contagem; localStorage.setItem('contagem', contagem ? '1' : '0'); marcarContagem(); };
+marcarContagem();
 $('#metro').onclick = () => { metro = !metro; $('#metro').setAttribute('aria-pressed', metro); reiniciarMetro(); salvarMix(); };
 $('#loop-a').onclick = () => { loop.a = posicao(); if (loop.b != null && loop.b <= loop.a) loop.b = null; marcarLoop(); };
 $('#loop-b').onclick = () => { const t = posicao(); if (loop.a == null) loop.a = 0; if (t > loop.a) { loop.b = t; loop.on = true; } marcarLoop(); };

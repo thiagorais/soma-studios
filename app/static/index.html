@@ -88,6 +88,7 @@
 
           <div class="fila-cab">
             <svg><use href="#i-lista"/></svg><b>Sua fila</b>
+            <button class="pri peq" id="separar-todas" hidden>Separar todas</button>
             <span id="fila-total"></span>
           </div>
           <div class="fila" id="fila"></div>
@@ -126,6 +127,12 @@
       <header class="pg-cab">
         <svg class="pg-ico"><use href="#i-biblioteca"/></svg>
         <div><h1>Biblioteca</h1><p id="bib-sub">Suas músicas separadas.</p></div>
+        <select class="ordem" id="ordem" aria-label="Ordenar a biblioteca">
+          <option value="recentes">Mais recentes</option>
+          <option value="nome">Nome (A–Z)</option>
+          <option value="bpm">BPM (menor primeiro)</option>
+          <option value="tom">Tom (roda de Camelot)</option>
+        </select>
         <label class="busca"><svg><use href="#i-busca"/></svg><input type="search" id="busca" placeholder="Buscar por nome, tom ou BPM" aria-label="Buscar música"></label>
       </header>
       <div class="filtros" role="group" aria-label="Filtros da biblioteca">
@@ -278,6 +285,7 @@
         </div>
 
         <div class="t-grupo">
+          <button class="mini" id="contagem" aria-pressed="false" title="Conta 1 compasso (4 tempos) antes de a música começar">Contagem</button>
           <button class="mini" id="metro" aria-pressed="false" title="Clique do metrônomo nas batidas da música">Metrônomo</button>
           <button class="mini" id="loop-a" title="Marcar início do loop">A</button>
           <button class="mini" id="loop-b" title="Marcar fim do loop">B</button>
@@ -339,6 +347,10 @@
     <div class="cfg">
       <div class="cfg-txt"><b>Atualizações</b><span id="cfg-versao"></span><small>O app procura versões novas sozinho ao abrir. Atualizar baixa só o que mudou.</small></div>
       <button class="sec" id="cfg-procurar">Procurar agora</button>
+    </div>
+    <div class="cfg">
+      <div class="cfg-txt"><b>Registro de erros</b><small>Se algo der errado, abra e mande o arquivo estudio.log para o suporte.</small></div>
+      <button class="sec" id="cfg-registros">Abrir pasta</button>
     </div>
     <div class="cfg">
       <div class="cfg-txt"><b>Análise de tom, BPM e acordes</b><small>Passa todas as músicas pela detecção mais nova. As correções que você fez continuam valendo.</small></div>

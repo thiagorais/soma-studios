@@ -181,7 +181,7 @@ textarea:focus { outline: none; border-color: var(--acento-2); }
 .barra-acoes { display: flex; gap: 12px; }
 
 /* ---------- biblioteca ---------- */
-.busca { margin-left: auto; display: flex; align-items: center; gap: 8px; background: var(--painel); border: 1px solid var(--linha-forte); border-radius: 10px; padding: 0 12px; width: 320px; }
+.busca { margin-left: 10px; display: flex; align-items: center; gap: 8px; background: var(--painel); border: 1px solid var(--linha-forte); border-radius: 10px; padding: 0 12px; width: 320px; }
 .busca svg { width: 17px; height: 17px; color: var(--apagado); }
 .busca input { flex: 1; background: none; border: 0; padding: 10px 0; outline: none; }
 .busca input::placeholder { color: var(--apagado-2); }
@@ -428,3 +428,7 @@ body.palco-on .musica { position: relative; }
 .att .pri { margin-top: 4px; }
 .att-barra { height: 4px; border-radius: 2px; background: rgba(255,255,255,.12); overflow: hidden; }
 .att-barra i { display: block; height: 100%; width: 0; background: #fff; transition: width .4s; }
+
+.ordem { margin-left: auto; background: var(--painel); border: 1px solid var(--linha-forte); border-radius: 10px; padding: 9px 12px; color: var(--texto); font: inherit; }
+.ordem + .busca { margin-left: 10px; }
+#separar-todas { margin-left: 12px; }

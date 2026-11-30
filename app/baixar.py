@@ -127,7 +127,11 @@ def procurar(texto):
     with yt_dlp.YoutubeDL(_opcoes({"extract_flat": "in_playlist"})) as y:
         e = y.extract_info(texto.strip(), download=False)
     if e.get("_type") == "playlist":
-        raise ValueError("Esse link é de uma playlist. Cole o link de uma música só.")
+        itens = [x for x in (e.get("entries") or []) if x]
+        urls = [x.get("url") or x.get("webpage_url") for x in itens][:50]
+        if tipo == "youtube":
+            urls = [u if u.startswith("http") else f"https://www.youtube.com/watch?v={u}" for u in urls if u]
+        return {"tipo": "playlist", "titulo": e.get("title") or "Playlist", "urls": [u for u in urls if u]}
     return {"tipo": tipo, "resultados": [_item(e)]}
 
 
