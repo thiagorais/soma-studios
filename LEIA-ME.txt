@@ -1,0 +1,73 @@
+SOMA STUDIOS 1.0
+Importar músicas, separar faixas com IA, acordes, tom, BPM e velocidade. Mac e Windows.
+
+------------------------------------------------------------
+INSTALAR / ATUALIZAR
+------------------------------------------------------------
+WINDOWS
+  1. Extraia o zip.
+  2. Dê dois cliques em INSTALAR-WINDOWS.bat.
+     Se aparecer "O Windows protegeu o computador": Mais informações > Executar assim mesmo.
+  3. Escolha o disco onde instalar (ele mostra o espaço livre de cada um; se o C:
+     estiver cheio, escolha o D: ou um HD externo). Python, IA e músicas vão todos para lá.
+  4. Espere terminar. O atalho "SOMA Studios" aparece na Área de Trabalho e no Menu Iniciar.
+     Para atualizar depois, rode de novo: aperte Enter para manter no mesmo lugar.
+
+MAC (chip Apple M1 ou mais novo)
+  1. Extraia o zip.
+  2. Abra o Terminal, digite  bash  (com espaço), arraste o INSTALAR-MAC.command para a
+     janela e aperte Enter. (Assim o Mac não bloqueia por "desenvolvedor não identificado".)
+  3. Escolha onde instalar: neste Mac ou num SSD/HD externo (mostra o espaço livre).
+     SSD em formato de Mac (APFS): o app inteiro vai para lá.
+     SSD em formato exFAT/NTFS: o programa fica no Mac (~3 GB) e músicas, modelos
+     e arquivos temporários vão para o SSD.
+  4. O "SOMA Studios" aparece em Aplicativos. Arraste para o Dock.
+
+Quem tinha o Estúdio Stems: o instalador traz as músicas e os modelos de IA
+para o SOMA Studios e apaga o Python antigo para liberar espaço.
+Depois de instalar, pode apagar a pasta do zip.
+
+------------------------------------------------------------
+USAR
+------------------------------------------------------------
+IMPORTAR
+  - Cole links (um por linha) e clique em "Adicionar à fila":
+      YouTube e YouTube Music .... baixa o áudio direto
+      SoundCloud ................. baixa o áudio direto
+      Spotify .................... o Spotify não permite baixar: o SOMA lê o nome e o
+                                   artista e procura a mesma música no YouTube
+      Nome da música ............. procura no YouTube
+  - Se a versão escolhida não for a certa, clique na música e escolha outra
+    em "Outras versões no YouTube". Se uma versão falhar, ele tenta as outras sozinho.
+  - Também dá para arrastar arquivos de áudio ou vídeo do computador.
+  - Pausar fila: o que já começou termina; nada novo começa até você retomar.
+  - Use para músicas que você tem direito de usar (estudo, ensaio, produção própria).
+
+ESTÚDIO (Mixer e acordes)
+  - Mudo, solo e volume por faixa; tom (-12 a +12) e velocidade (50% a 150%) em tempo real.
+  - Acordes com diagrama de violão e piano; modo palco (tecla P).
+  - Tom e BPM: clique para corrigir; "ou ..." embaixo do valor troca com um clique.
+  - Metrônomo nas batidas da música; loop com A/B ou Shift + arrastar na onda.
+  - "Salvar faixas": WAVs numerados com BPM e tom gravados no arquivo (FL Studio e
+    Ableton reconhecem sozinhos) + MIDI dos acordes para o piano roll.
+  - "Salvar mix": o mix atual com tom e velocidade aplicados.
+
+  Atalhos: Espaço tocar/pausar · ← → 5 s · Shift + ↑ ↓ tom · P modo palco · T bater BPM
+
+PREFERÊNCIAS
+  - Pasta da biblioteca (pode ser outro disco ou HD externo).
+  - Pasta onde as faixas são salvas (aponte para uma pasta que o FL Studio enxerga).
+  - Analisar todas as músicas de novo.
+
+TEMPO DE PROCESSAMENTO (música de 4 min, máxima qualidade)
+  Placa NVIDIA RTX ........ cerca de 1 minuto
+  Mac M1 a M4 ............. 2 a 4 minutos (voz e instrumental tocam antes)
+  Só processador (CPU) .... 10 a 25 minutos (use "Rápida")
+
+ONDE FICAM AS COISAS
+  Windows: %LOCALAPPDATA%\SOMAStudios      Mac: ~/Library/Application Support/SOMA Studios
+  (biblioteca = músicas em FLAC, modelos = IA, estudio.log = registro de erros)
+
+Créditos: BS-RoFormer, HTDemucs (Meta), DeepRhythm, audio-separator, yt-dlp, librosa,
+SoundTouchJS, pywebview. Layout baseado no UI/UX Savefy. Fonte BR Firma (se instalada)
+ou Plus Jakarta Sans.

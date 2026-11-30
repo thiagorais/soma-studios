@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOMA Studios</title>
+<link rel="icon" href="/static/icone-256.png">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></symbol>
+    <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></symbol>
+    <symbol id="i-estudio" viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><rect x="4" y="13" width="4" height="3" rx="1"/><rect x="10" y="7" width="4" height="3" rx="1"/><rect x="16" y="15" width="4" height="3" rx="1"/></symbol>
+    <symbol id="i-biblioteca" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-palco" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-pref" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-trocar" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path d="m8 12.5 2.5 2.5L16 9.5"/><path d="M12 3l2.1 1.5 2.6-.1.8 2.5 2.1 1.5-.8 2.5.8 2.5-2.1 1.5-.8 2.5-2.6-.1L12 21l-2.1-1.5-2.6.1-.8-2.5-2.1-1.5.8-2.5-.8-2.5 2.1-1.5.8-2.5 2.6.1L12 3Z"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19L12 4Z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-espera" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="2.4 2.6"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-arquivo" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M12 18v-6m0 0-2.5 2.5M12 12l2.5 2.5"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-lista" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+    <symbol id="i-lixo" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <aside class="lateral">
+    <div class="marca">
+      <img src="/static/logo.svg" alt="" width="40" height="40">
+      <div class="marca-txt"><b>SOMA</b><span>STUDIOS</span></div>
+    </div>
+
+    <nav class="menu" aria-label="Navegação">
+      <p class="grupo">Músicas</p>
+      <button class="nav ativo" data-pg="importar"><svg><use href="#i-baixar"/></svg>Importar<span class="cont" id="cont-fila" hidden></span></button>
+      <button class="nav" data-pg="biblioteca"><svg><use href="#i-biblioteca"/></svg>Biblioteca</button>
+      <p class="grupo">Estúdio</p>
+      <button class="nav" data-pg="estudio"><svg><use href="#i-estudio"/></svg>Mixer e acordes</button>
+      <button class="nav" id="nav-palco"><svg><use href="#i-palco"/></svg>Modo palco</button>
+    </nav>
+
+    <div class="lateral-pe">
+      <div class="att" id="att" hidden>
+        <b id="att-tit">Nova versão disponível</b>
+        <span id="att-txt"></span>
+        <div class="att-barra" id="att-barra" hidden><i></i></div>
+        <button class="pri peq" id="att-btn">Atualizar agora</button>
+      </div>
+      <button class="pe-btn" id="btn-config"><svg><use href="#i-pref"/></svg>Preferências</button>
+      <div class="creditos">
+        <span id="dispositivo">Verificando o processador…</span>
+        <span class="espaco" id="espaco"></span>
+        <span id="versao-txt">SOMA Studios</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="palco" id="palco">
+    <!-- ================= IMPORTAR ================= -->
+    <section class="pagina" id="pg-importar">
+      <header class="pg-cab">
+        <svg class="pg-ico"><use href="#i-baixar"/></svg>
+        <div><h1>Importar</h1><p>Cole links ou arraste arquivos. Depois escolha quais faixas separar.</p></div>
+      </header>
+
+      <div class="imp-grade">
+        <div class="imp-esq">
+          <div class="cartao adicionar" id="soltar">
+            <div class="adic-cab">
+              <svg><use href="#i-link"/></svg><b>Adicionar links</b>
+              <em>YouTube, SoundCloud e Spotify · um link por linha, ou o nome da música</em>
+            </div>
+            <textarea id="links" rows="3" placeholder="https://www.youtube.com/watch?v=…&#10;https://open.spotify.com/track/…&#10;Anitta Envolver" aria-label="Links ou nomes de músicas"></textarea>
+            <div class="adic-acoes">
+              <label class="sec arquivo-btn"><input type="file" id="arquivo" accept="audio/*,video/*,.mp3,.wav,.flac,.m4a,.ogg,.aac,.mp4,.mov" multiple hidden><svg><use href="#i-arquivo"/></svg>Escolher arquivos</label>
+              <span class="dica-drop">ou arraste arquivos do computador para cá</span>
+              <button class="pri" id="btn-adicionar"><svg><use href="#i-baixar"/></svg>Adicionar à fila</button>
+            </div>
+          </div>
+
+          <div class="fila-cab">
+            <svg><use href="#i-lista"/></svg><b>Sua fila</b>
+            <span id="fila-total"></span>
+          </div>
+          <div class="fila" id="fila"></div>
+        </div>
+
+        <aside class="cartao opcoes" id="opcoes">
+          <div class="op-cab"><svg><use href="#i-estudio"/></svg><div><b>Depois de baixar</b><span>vale para as próximas músicas</span></div></div>
+          <label class="check grande-check"><input type="checkbox" id="auto-separar"><span><b>Separar automaticamente</b>Sem marcar, a música só é baixada e você escolhe as faixas depois.</span></label>
+          <div class="padrao" id="padrao-box">
+            <span class="grupo">Faixas padrão</span>
+            <span id="padrao-txt"></span>
+            <button class="mini" id="padrao-editar">Alterar</button>
+          </div>
+          <p class="nota-spotify"><svg><use href="#i-info"/></svg><span>O Spotify não permite baixar. Com link do Spotify, o SOMA lê o nome e o artista e procura a mesma música no YouTube. Você pode trocar a versão escolhida.</span></p>
+
+          <div class="detalhe" id="detalhe" hidden>
+            <p class="grupo">Música selecionada</p>
+            <b id="det-titulo"></b>
+            <span id="det-versao"></span>
+            <div id="det-alts"></div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="barra-fila">
+        <div><b id="barra-txt">Nenhuma música na fila.</b><span id="barra-sub"></span></div>
+        <div class="barra-acoes">
+          <button class="pri grande" id="btn-retomar" disabled><svg><use href="#i-play"/></svg>Retomar fila</button>
+          <button class="sec grande" id="btn-pausar"><svg><use href="#i-pausa"/></svg>Pausar fila</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ================= BIBLIOTECA ================= -->
+    <section class="pagina" id="pg-biblioteca" hidden>
+      <header class="pg-cab">
+        <svg class="pg-ico"><use href="#i-biblioteca"/></svg>
+        <div><h1>Biblioteca</h1><p id="bib-sub">Suas músicas separadas.</p></div>
+        <label class="busca"><svg><use href="#i-busca"/></svg><input type="search" id="busca" placeholder="Buscar por nome, tom ou BPM" aria-label="Buscar música"></label>
+      </header>
+      <div class="filtros" role="group" aria-label="Filtros da biblioteca">
+        <div class="filtro">
+          <span class="grupo">Tom</span>
+          <select id="f-tom" aria-label="Filtrar por tom"><option value="">Qualquer tom</option></select>
+          <label class="check"><input type="checkbox" id="f-compat"><span>Incluir tons compatíveis</span></label>
+        </div>
+        <div class="filtro">
+          <span class="grupo">BPM</span>
+          <div class="faixa-bpm">
+            <input type="number" id="f-bpm-min" min="30" max="300" placeholder="de" aria-label="BPM mínimo">
+            <span>até</span>
+            <input type="number" id="f-bpm-max" min="30" max="300" placeholder="até" aria-label="BPM máximo">
+          </div>
+          <label class="check"><input type="checkbox" id="f-dobro"><span>Contar metade e dobro</span></label>
+        </div>
+        <div class="atalhos-bpm" id="atalhos-bpm"></div>
+        <button class="mini" id="f-limpar" hidden>Limpar filtros</button>
+      </div>
+      <div class="bib-grade" id="lista"></div>
+    </section>
+
+    <!-- ================= ESTÚDIO ================= -->
+    <section class="pagina" id="pg-estudio" hidden>
+    <section class="vazio" id="vazio">
+      <h1>Nenhuma música aberta.</h1>
+      <p>Abra uma música da Biblioteca ou importe uma nova para separar as faixas, mudar tom e velocidade e tocar junto vendo os acordes.</p>
+      <div class="vazio-acoes"><button class="pri" data-ir="importar">Importar música</button><button class="sec" data-ir="biblioteca">Abrir a Biblioteca</button></div>
+      <ul class="atalhos">
+        <li><kbd>Espaço</kbd> tocar ou pausar</li>
+        <li><kbd>←</kbd> <kbd>→</kbd> voltar ou avançar 5 segundos</li>
+        <li><kbd>Shift</kbd> + <kbd>↑</kbd> <kbd>↓</kbd> subir ou descer meio tom</li>
+        <li><kbd>Shift</kbd> + arrastar na onda para criar um loop</li>
+        <li><kbd>P</kbd> modo palco, com os acordes em tela grande</li>
+      </ul>
+    </section>
+
+    <section class="processando" id="processando" hidden>
+      <img class="proc-capa" id="proc-capa" alt="" hidden>
+      <h2 id="proc-titulo"></h2>
+      <p class="proc-tempo" id="proc-tempo"></p>
+      <ol class="etapas" id="etapas"></ol>
+      <div class="barra"><div id="proc-barra"></div></div>
+      <p class="dica" id="proc-dica"></p>
+    </section>
+
+    <section class="musica" id="musica" hidden>
+      <header class="cabeca">
+        <div class="cabeca-titulo">
+          <img class="cab-capa" id="cab-capa" alt="" hidden>
+          <div>
+          <h1 id="titulo" contenteditable="true" spellcheck="false" title="Clique para renomear"></h1>
+          <div class="leitura">
+            <div class="ler-item">
+              <button class="ler-btn" id="btn-tom" aria-haspopup="dialog" title="Clique para conferir ou corrigir o tom"><span class="rot">Tom</span><b><span id="info-tom">—</span> <small class="camelot" id="info-cam"></small></b></button>
+              <button class="ler-alt" id="alt-tom" hidden></button>
+            </div>
+            <div class="ler-item">
+              <button class="ler-btn" id="btn-bpm" aria-haspopup="dialog" title="Clique para conferir ou corrigir o BPM"><span class="rot">BPM</span><b id="info-bpm">—</b></button>
+              <button class="ler-alt" id="alt-bpm" hidden></button>
+            </div>
+            <div class="ler-item"><div class="ler-btn estatico"><span class="rot">Duração</span><b id="info-dur">—</b></div></div>
+
+            <div class="pop" id="pop-tom" role="dialog" aria-label="Corrigir o tom" hidden>
+              <p class="pop-tit">Tom da música</p>
+              <div class="notas" id="pop-notas"></div>
+              <div class="modo" role="radiogroup" aria-label="Modo">
+                <button role="radio" data-modo="maior">Maior</button>
+                <button role="radio" data-modo="menor">Menor</button>
+              </div>
+              <p class="pop-info" id="pop-tom-info"></p>
+              <div class="pop-acoes"><button class="mini" id="tom-detectado">Voltar ao detectado</button><button class="mini" id="tom-reanalisar">Analisar de novo</button><button class="pri peq" id="tom-ok">Pronto</button></div>
+            </div>
+
+            <div class="pop" id="pop-bpm" role="dialog" aria-label="Corrigir o BPM" hidden>
+              <p class="pop-tit">BPM da música</p>
+              <div class="bpm-linha">
+                <button class="passo" id="bpm-metade" title="Metade">÷2</button>
+                <input type="number" id="bpm-input" min="30" max="300" step="0.1" aria-label="BPM">
+                <button class="passo" id="bpm-dobro" title="Dobro">×2</button>
+              </div>
+              <button class="tap" id="bpm-tap">Toque aqui no ritmo da música<small id="tap-info">ou aperte T no teclado</small></button>
+              <p class="pop-info" id="pop-bpm-info"></p>
+              <div class="pop-acoes"><button class="mini" id="bpm-detectado">Voltar ao detectado</button><button class="mini" id="bpm-reanalisar">Analisar de novo</button><button class="pri peq" id="bpm-ok">Pronto</button></div>
+            </div>
+          </div>
+          </div>
+        </div>
+        <div class="cabeca-acoes">
+          <button class="pri" id="btn-separar"><svg><use href="#i-estudio"/></svg>Separar faixas</button>
+          <button class="sec" id="btn-faixas"><svg><use href="#i-baixar"/></svg>Salvar faixas</button>
+          <button class="sec" id="btn-mix"><svg><use href="#i-baixar"/></svg>Salvar mix</button>
+          <button class="icone" id="btn-apagar" title="Apagar música" aria-label="Apagar música"><svg><use href="#i-lixo"/></svg></button>
+        </div>
+      </header>
+
+      <button class="sair-palco" id="sair-palco"><svg><use href="#i-x"/></svg>Sair do modo palco <kbd>Esc</kbd></button>
+
+      <div class="parcial" id="parcial" hidden>
+        <div class="parcial-barra"><i id="parcial-barra"></i></div>
+        <span id="parcial-txt"></span>
+      </div>
+
+      <div class="acordes" id="acordes">
+        <div class="acorde-agora">
+          <span class="rot">Acorde</span>
+          <b id="acorde-atual" aria-live="off">—</b>
+          <span class="prox">depois <b id="acorde-prox">—</b></span>
+        </div>
+        <div class="diagrama">
+          <div class="instr" role="radiogroup" aria-label="Diagrama do acorde">
+            <button role="radio" data-instr="violao" aria-checked="true">Violão</button>
+            <button role="radio" data-instr="piano" aria-checked="false">Piano</button>
+          </div>
+          <div class="diagrama-svg" id="diagrama"></div>
+          <button class="ampliar" id="ampliar" aria-pressed="false" title="Acordes em tela grande para tocar junto (tecla P)">Modo palco</button>
+        </div>
+        <div class="trilho-acordes"><div class="faixa-acordes" id="faixa-acordes"></div><div class="agulha"></div></div>
+      </div>
+
+      <div class="mixer" id="mixer">
+        <div class="regua" id="regua"></div>
+        <div class="canais" id="canais"></div>
+        <div class="nao-tocado" id="nao-tocado"></div>
+        <div class="loop-area" id="loop-area" hidden></div>
+        <div class="cursor" id="cursor"></div>
+      </div>
+
+      <footer class="transporte">
+        <div class="t-tocar">
+          <button class="icone" id="btn-inicio" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 5h2.5v14H6zM19 5 9.5 12 19 19z" fill="currentColor" stroke="none"/></svg></button>
+          <button class="play" id="btn-play" aria-label="Tocar"><svg id="ico-play" viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg><svg id="ico-pause" viewBox="0 0 24 24" width="24" height="24" hidden><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor" stroke="none"/></svg></button>
+          <span class="tempo-txt"><b id="pos">0:00</b> / <span id="tot">0:00</span></span>
+        </div>
+
+        <div class="t-grupo">
+          <span class="rot">Tom</span>
+          <button class="passo" id="tom-menos" aria-label="Descer meio tom">−</button>
+          <output id="tom-val">0</output>
+          <button class="passo" id="tom-mais" aria-label="Subir meio tom">+</button>
+          <span class="t-ler" id="tom-ler">C</span><small class="camelot" id="tom-cam"></small>
+        </div>
+
+        <div class="t-grupo t-vel">
+          <span class="rot">Velocidade</span>
+          <input type="range" id="vel" min="50" max="150" step="1" value="100" aria-label="Velocidade">
+          <output id="vel-val">100%</output>
+          <span class="t-ler" id="vel-ler">— BPM</span>
+        </div>
+
+        <div class="t-grupo">
+          <button class="mini" id="metro" aria-pressed="false" title="Clique do metrônomo nas batidas da música">Metrônomo</button>
+          <button class="mini" id="loop-a" title="Marcar início do loop">A</button>
+          <button class="mini" id="loop-b" title="Marcar fim do loop">B</button>
+          <button class="mini" id="loop-on" aria-pressed="false">Loop</button>
+          <button class="mini" id="btn-reset" title="Voltar tom e velocidade ao original">Original</button>
+        </div>
+
+        <div class="t-grupo t-master">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <input type="range" id="master" min="0" max="1.4" step="0.01" value="1" aria-label="Volume geral">
+        </div>
+      </footer>
+    </section>
+    </section>
+  </main>
+</div>
+
+<div class="aviso" id="aviso" role="status" hidden></div>
+
+<div class="fundo-modal" id="sep-modal" hidden>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="sep-tit">
+    <header><div><h2 id="sep-tit">Separar faixas</h2><p class="sep-musica" id="sep-musica"></p></div><button class="icone" id="sep-fechar" aria-label="Fechar"><svg><use href="#i-x"/></svg></button></header>
+    <div class="sep-atalhos">
+      <button class="chip" data-preset="karaoke">Voz + instrumental</button>
+      <button class="chip" data-preset="base">Só a base (sem voz)</button>
+      <button class="chip" data-preset="tudo">Todas as faixas</button>
+    </div>
+    <div class="sep-opcoes">
+      <label class="sep-op"><input type="checkbox" data-k="vocals"><span class="cor" style="--c: var(--voz)"></span><span><b>Voz</b><small>A voz isolada, para cantar junto ou usar no remix.</small></span></label>
+      <label class="sep-op"><input type="checkbox" data-k="instrumental"><span class="cor" style="--c: var(--instrumental)"></span><span><b>Instrumental completo</b><small>A música inteira sem a voz (playback).</small></span></label>
+      <label class="sep-op"><input type="checkbox" data-k="drums"><span class="cor" style="--c: var(--bateria)"></span><span><b>Bateria</b><small>Bumbo, caixa, pratos e percussão.</small></span></label>
+      <label class="sep-op"><input type="checkbox" data-k="bass"><span class="cor" style="--c: var(--baixo)"></span><span><b>Baixo</b><small>Baixo elétrico, synth bass e 808.</small></span></label>
+      <label class="sep-op"><input type="checkbox" data-k="instrumentos"><span class="cor" style="--c: var(--guitarra)"></span><span><b>Instrumentos</b><small>Guitarra, violão, piano, teclados, sopros e o resto.</small></span></label>
+      <label class="sep-sub"><input type="checkbox" data-k="individual"><span>Separar guitarra, piano e outros em faixas diferentes</span></label>
+    </div>
+    <div class="sep-qual">
+      <span class="grupo">Qualidade</span>
+      <div class="selecao lado" role="radiogroup" aria-label="Qualidade da separação">
+        <button role="radio" aria-checked="true" data-q="maxima"><b>Máxima qualidade</b><span>Voz mais limpa (BS-RoFormer).</span></button>
+        <button role="radio" aria-checked="false" data-q="rapida"><b>Rápida</b><span>Uma passada só (Demucs).</span></button>
+      </div>
+    </div>
+    <p class="sep-info" id="sep-info"></p>
+    <footer class="sep-rodape"><button class="sec" id="sep-cancelar">Cancelar</button><button class="pri" id="sep-ok">Separar</button></footer>
+  </section>
+</div>
+
+<div class="fundo-modal" id="config" hidden>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="config-tit">
+    <header><h2 id="config-tit">Preferências</h2><button class="icone" id="config-fechar" aria-label="Fechar"><svg><use href="#i-x"/></svg></button></header>
+    <div class="cfg">
+      <div class="cfg-txt"><b>Pasta da biblioteca</b><span id="cfg-bib"></span><small id="cfg-bib-info"></small></div>
+      <button class="sec" id="cfg-bib-trocar">Trocar pasta</button>
+    </div>
+    <div class="cfg">
+      <div class="cfg-txt"><b>Onde salvar faixas e mixes</b><span id="cfg-saida"></span><small>Aponte para uma pasta que o navegador do FL Studio enxerga e as faixas aparecem direto lá.</small></div>
+      <button class="sec" id="cfg-saida-trocar">Trocar pasta</button>
+    </div>
+    <div class="cfg">
+      <div class="cfg-txt"><b>Atualizações</b><span id="cfg-versao"></span><small>O app procura versões novas sozinho ao abrir. Atualizar baixa só o que mudou.</small></div>
+      <button class="sec" id="cfg-procurar">Procurar agora</button>
+    </div>
+    <div class="cfg">
+      <div class="cfg-txt"><b>Análise de tom, BPM e acordes</b><small>Passa todas as músicas pela detecção mais nova. As correções que você fez continuam valendo.</small></div>
+      <button class="sec" id="cfg-reanalisar">Analisar todas de novo</button>
+    </div>
+  </section>
+</div>
+
+<template id="tpl-canal">
+  <div class="canal">
+    <div class="canal-ctrl">
+      <span class="canal-cor"></span>
+      <span class="canal-nome"></span>
+      <button class="ms m" aria-pressed="false" title="Mudo">M</button>
+      <button class="ms s" aria-pressed="false" title="Solo">S</button>
+      <input type="range" class="canal-vol" min="0" max="1.5" step="0.01" value="1">
+    </div>
+    <canvas class="onda"></canvas>
+  </div>
+</template>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

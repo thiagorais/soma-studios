@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+biblioteca/
+modelos/
+dados-janela/
+config.json
+estudio.log
+.cache-uv/
+.cache-instalacao/
+python/

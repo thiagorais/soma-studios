@@ -1,0 +1,42 @@
+{
+ "versao": "1.1.1",
+ "notas": [
+  "Atualização automática ativada",
+  "Instalador com escolha de disco",
+  "Separar só as faixas escolhidas"
+ ],
+ "arquivos": {
+  "app/VERSAO": "3b1c4a149729cc044e1a39df31b3628cdbf5f895",
+  "app/analysis.py": "8ee04eebb32726b13997bf666a41195848e32288",
+  "app/atualizar.py": "70995639ca5e0cc97aaf707c5cf72e6bc835b02c",
+  "app/baixar.py": "fe5d968ebb9328e42c972b34b5d0d225036a2069",
+  "app/baixar_modelos.py": "b0d653bcd3fa6720fc247a930c92712d07b94bec",
+  "app/desktop.py": "b6db706c4d80182416b3ec77fc97dcfc9b136f0e",
+  "app/engine.py": "90667eb984638e8146487e473383f95f0215d007",
+  "app/exportar.py": "23e40236e8d785c5916291e31a69d36c7f5a0799",
+  "app/instalar_atalhos.py": "2c45cae962276f6e3a5b3d64f61164719f6a87fe",
+  "app/pesos/deeprhythm-0.7.pth": "a5f5cb58742ef9b3b3975baf9188cadbe04570db",
+  "app/ritmo_ia.py": "cae852859d433d6056b8420972789e848f44176a",
+  "app/server.py": "6f3cdab65ef2a48ddb31cc9ddb421c6e6c481614",
+  "app/static/SOUNDTOUCH-LICENSE.txt": "e2910f370b4d9e437a3fe85390386fea3a84500f",
+  "app/static/acordes.js": "2a956ac76b033e6801512bff0c567b9a05aedf24",
+  "app/static/app.js": "36d80bedc9e46556b2823c5944a97265a5b0f8b0",
+  "app/static/fontes/plus-jakarta-sans-latin-400-normal.woff2": "84c5d793e51a8e93abf19c9b93ab39279b5fd8fd",
+  "app/static/fontes/plus-jakarta-sans-latin-500-normal.woff2": "76c8ec6731bd0c8fb104700e1dfcff07ef0cbc41",
+  "app/static/fontes/plus-jakarta-sans-latin-600-normal.woff2": "d012efbbfe11dd9255dab51a51bb58e3085317c8",
+  "app/static/fontes/plus-jakarta-sans-latin-700-normal.woff2": "fc99a59b897425a09c5f8645143c430cefca025b",
+  "app/static/icone-256.png": "c7dbdea9248bf8a8f2b301c37d8c405c996586ca",
+  "app/static/icone.ico": "5ccfb7602b801cc6b84e9b8374a517cdc02726ef",
+  "app/static/icone.png": "204f8c055da335baf85a19d24e90392e7ec6b38f",
+  "app/static/index.html": "77b79f67aa2d9d28dbe5fbc05347cfbcb3bb9bd4",
+  "app/static/logo.svg": "b02a1825e077d8642f5271f12ef99ac603551b74",
+  "app/static/soundtouch-processor.js": "fbe3cb8f80786e93ced5d815c6d402ce6cff00ee",
+  "app/static/soundtouch.js": "e73c64948de1d98cf1c24ef3a3ef2daf194585d9",
+  "app/static/style.css": "bf6abbc940a8158a7f311f2a67d35cfea7cc74ad",
+  "requirements.txt": "fb65cbe1f1dd22409f2d670a01ae3d75859c6120"
+ },
+ "pacotes_extra": [
+  "deeprhythm==0.0.13",
+  "nnaudio==0.3.3"
+ ]
+}
